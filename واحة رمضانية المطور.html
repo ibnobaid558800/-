@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>واحة رمضان | 50 سؤالاً</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/dist/css/all.min.css">
+    <style>
+        :root {
+            --deep-green: #0a1f18;
+            --deep-red: #3d0808;
+            --card-bg: #1a1a1a;
+            --gold-touch: #c5a059;
+            --text-main: #e0e0e0;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #0f0f0f; /* خلفية داكنة كما في الصورة */
+            color: var(--text-main);
+        }
+        .royal-header {
+            /* دمج الأخضر والأحمر في الهيدر كما في الصورة */
+            background: linear-gradient(to right, #14362a 0%, #581010 100%);
+            border-bottom: 2px solid var(--gold-touch);
+        }
+        .ramadan-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #2d2d2d;
+        }
+        .btn-option {
+            background-color: #252525;
+            border: 1px solid #333;
+            transition: all 0.2s ease;
+            color: #ccc;
+        }
+        .btn-option:hover {
+            border-color: var(--gold-touch);
+            background-color: #2d2d2d;
+        }
+        .correct-answer {
+            background-color: #1b4332 !important;
+            color: #2ecc71 !important;
+            border-color: #2ecc71 !important;
+        }
+        .wrong-answer {
+            background-color: #431b1b !important;
+            color: #e74c3c !important;
+            border-color: #e74c3c !important;
+        }
+        .tasbih-sphere {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #1a4d3c, #050f0b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--gold-touch);
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+        .tasbih-sphere:active { transform: scale(0.95); }
+        .score-badge { background: #2d2d2d; border: 1px solid #444; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <header class="royal-header text-white py-10 shadow-2xl">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-3 tracking-wide">واحة رمضان المبارك</h1>
+            <p class="text-yellow-500 opacity-90 text-lg">بين الخشوع والمعرفة والتسبيح</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Quiz Section -->
+            <div class="lg:col-span-8">
+                <div class="ramadan-card p-6 md:p-10">
+                    <div class="flex flex-wrap justify-between items-center mb-8 gap-4 border-b border-gray-800 pb-6">
+                        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <span class="w-2 h-8 bg-red-700 rounded-full"></span>
+                            مسابقة الـ 50 سؤالاً
+                        </h2>
+                        <div class="flex gap-3">
+                            <div id="score" class="score-badge text-red-500 px-4 py-2 rounded-xl font-bold">النقاط: 0</div>
+                            <div id="progress" class="score-badge text-emerald-500 px-4 py-2 rounded-xl font-bold">السؤال: 1/50</div>
+                        </div>
+                    </div>
+
+                    <div id="quiz-box">
+                        <div class="bg-black/30 p-8 rounded-3xl mb-8 border border-white/5">
+                            <h3 id="question-text" class="text-xl md:text-2xl font-bold text-white leading-relaxed text-center">جاري التحميل...</h3>
+                        </div>
+                        
+                        <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                        <div id="feedback-area" class="mt-8 hidden p-5 rounded-xl text-center font-bold"></div>
+                        
+                        <button id="next-btn" onclick="nextQuestion()" class="mt-8 w-full bg-gradient-to-r from-emerald-800 to-red-900 text-white py-4 rounded-2xl font-bold text-xl hidden hover:brightness-110 transition shadow-lg">
+                            السؤال التالي <i class="fas fa-chevron-left mr-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="lg:col-span-4 space-y-8">
+                <div class="ramadan-card p-8 text-center flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-white mb-8">المسبحة الإلكترونية</h3>
+                    <div class="tasbih-sphere mb-6" onclick="handleTasbih()">
+                        <span id="tasbih-count" class="text-5xl font-bold text-white">0</span>
+                    </div>
+                    <p id="dhikr-text" class="text-emerald-400 font-bold text-xl mb-6">سبحان الله</p>
+                    <button onclick="changeDhikr()" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition">الذكر التالي</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const quizData = [
+            { q: "من هو النبي الذي لُقب بـ 'ذو النون'؟", options: ["يوسف", "يونس", "أيوب", "هود"], correct: 1 },
+            { q: "ما هي السورة التي تعدل ثلث القرآن؟", options: ["الفاتحة", "الإخلاص", "الكرسي", "يس"], correct: 1 },
+            { q: "نبي كلم الله تعالى تكليماً؟", options: ["إبراهيم", "موسى", "عيسى", "محمد"], correct: 1 },
+            { q: "كم عدد سور القرآن الكريم؟", options: ["110", "114", "120", "100"], correct: 1 },
+            { q: "أطول سورة في القرآن الكريم؟", options: ["آل عمران", "البقرة", "النساء", "المائدة"], correct: 1 },
+            { q: "من بنى الكعبة مع إبراهيم عليه السلام؟", options: ["إسحاق", "إسماعيل", "يعقوب", "لوط"], correct: 1 },
+            { q: "سورة بدأت بدون بسم الله؟", options: ["النمل", "التوبة", "الفاتحة", "العلق"], correct: 1 },
+            { q: "أصغر الأنبياء عمراً عند الحكم؟", options: ["يوسف", "يحيى", "سليمان", "داود"], correct: 1 },
+            { q: "عدد أجزاء القرآن؟", options: ["20", "30", "60", "40"], correct: 1 },
+            { q: "سورة تسمى بني إسرائيل؟", options: ["الكهف", "الإسراء", "مريم", "طه"], correct: 1 },
+            { q: "أول هجرة في الإسلام؟", options: ["المدينة", "الحبشة", "الطائف", "اليمن"], correct: 1 },
+            { q: "أول من آمن من الرجال؟", options: ["عمر", "أبو بكر", "علي", "عثمان"], correct: 1 },
+            { q: "اسم ناقة الرسول؟", options: ["القصواء", "العضباء", "الكحلاء", "الجدعاء"], correct: 0 },
+            { q: "سيف الله المسلول؟", options: ["حمزة", "خالد بن الوليد", "علي", "الزبير"], correct: 1 },
+            { q: "غزوة كُسرت فيها سن النبي؟", options: ["بدر", "أحد", "الخندق", "خيبر"], correct: 1 },
+            { q: "ذات النطاقين؟", options: ["عائشة", "أسماء بنت أبي بكر", "فاطمة", "خديجة"], correct: 1 },
+            { q: "عمر النبي عند الوحي؟", options: ["25", "40", "33", "50"], correct: 1 },
+            { q: "أول من آمن من الصبيان؟", options: ["الحسن", "علي بن أبي طالب", "أسامة", "ابن عباس"], correct: 1 },
+            { q: "غزوة الأحزاب هي غزوة...؟", options: ["بدر", "الخندق", "تبوك", "فتح مكة"], correct: 1 },
+            { q: "خاتم الأنبياء؟", options: ["إبراهيم", "موسى", "عيسى", "محمد ﷺ"], correct: 3 },
+            { q: "صلاة بلا ركوع ولا سجود؟", options: ["الاستسقاء", "الجنازة", "الكسوف", "الوتر"], correct: 1 },
+            { q: "الركن الثاني للإسلام؟", options: ["الشهادتان", "الصلاة", "الزكاة", "الصوم"], correct: 1 },
+            { q: "عدد ركعات الفجر؟", options: ["4", "2", "3", "1"], correct: 1 },
+            { q: "الشهر بعد رمضان؟", options: ["شعبان", "شوال", "ذو القعدة", "رجب"], correct: 1 },
+            { q: "أول مؤذن؟", options: ["عمار", "بلال بن رباح", "زيد", "أبو هريرة"], correct: 1 },
+            { q: "عدد مرات ذكر رمضان بالقرآن؟", options: ["مرة", "مرتان", "ثلاث", "أربع"], correct: 0 },
+            { q: "القبلة الأولى؟", options: ["مكة", "بيت المقدس", "المدينة", "مصر"], correct: 1 },
+            { q: "أعظم آية؟", options: ["آية الدين", "آية الكرسي", "آية الربا", "آية الحجاب"], correct: 1 },
+            { q: "أول صلاة فُرضت؟", options: ["الفجر", "الظهر", "العصر", "المغرب"], correct: 1 },
+            { q: "من هو خطيب الأنبياء؟", options: ["شعيب", "إسماعيل", "نوح", "صالح"], correct: 0 },
+            { q: "كم سنة استمرت دعوة الرسول؟", options: ["10", "23", "13", "40"], correct: 1 },
+            { q: "ما هي كنية الرسول؟", options: ["أبو القاسم", "أبو إبراهيم", "أبو عبدالله", "أبو الحسن"], correct: 0 },
+            { q: "أين ولد الرسول ﷺ؟", options: ["المدينة", "مكة المكرمة", "الطائف", "جدة"], correct: 1 },
+            { q: "مرضعة الرسول؟", options: ["آمنة", "حليمة السعدية", "ثويبة", "فاطمة"], correct: 1 },
+            { q: "زوجة الرسول الأولى؟", options: ["عائشة", "سودة", "خديجة", "حفصة"], correct: 2 },
+            { q: "من لقب بالفاروق؟", options: ["أبو بكر", "عمر بن الخطاب", "علي", "عثمان"], correct: 1 },
+            { q: "من لقب بذي النورين؟", options: ["علي", "عثمان بن عفان", "عمر", "حمزة"], correct: 1 },
+            { q: "خادم الرسول ﷺ؟", options: ["أنس بن مالك", "بلال", "زيد", "أسامة"], correct: 0 },
+            { q: "سورة تسمى قلب القرآن؟", options: ["الفاتحة", "يس", "الرحمن", "البقرة"], correct: 1 },
+            { q: "كم عدد أبواب الجنة؟", options: ["7", "8", "9", "10"], correct: 1 },
+            { q: "سورة تنجي من عذاب القبر؟", options: ["الكهف", "الملك", "يس", "الواقعة"], correct: 1 },
+            { q: "ما هو لقب حمزة بن عبدالمطلب؟", options: ["أسد الله", "سيف الله", "أمين الأمة", "الفاروق"], correct: 0 },
+            { q: "كم عدد السجدات في القرآن؟", options: ["10", "15", "12", "14"], correct: 1 },
+            { q: "أول عاصمة للدولة الإسلامية؟", options: ["مكة", "المدينة المنورة", "دمشق", "بغداد"], correct: 1 },
+            { q: "من هو شاعر الرسول؟", options: ["حسان بن ثابت", "جرير", "الفرزدق", "الخنساء"], correct: 0 },
+            { q: "كم عدد الرسل أولو العزم؟", options: ["3", "4", "5", "6"], correct: 2 },
+            { q: "ما هو اسم خازن الجنة؟", options: ["مالك", "رضوان", "ميكائيل", "إسرافيل"], correct: 1 },
+            { q: "ما هو اسم خازن النار؟", options: ["رضوان", "مالك", "عزرائيل", "جبريل"], correct: 1 },
+            { q: "سورة تسمى السبع المثاني؟", options: ["الإخلاص", "الفاتحة", "البقرة", "يس"], correct: 1 },
+            { q: "في أي شهر نزل القرآن؟", options: ["شوال", "شعبان", "رمضان", "رجب"], correct: 2 }
+        ];
+
+        let currentIndex = 0;
+        let score = 0;
+        let canAnswer = true;
+
+        function loadQuestion() {
+            const currentQ = quizData[currentIndex];
+            document.getElementById('question-text').innerText = currentQ.q;
+            document.getElementById('progress').innerText = `السؤال: ${currentIndex + 1}/50`;
+            
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+            document.getElementById('feedback-area').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            canAnswer = true;
+
+            currentQ.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "btn-option p-5 text-right rounded-2xl font-bold shadow-md";
+                btn.innerText = opt;
+                btn.onclick = () => selectOption(idx, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectOption(idx, btn) {
+            if (!canAnswer) return;
+            canAnswer = false;
+            const correct = quizData[currentIndex].correct;
+            const feedback = document.getElementById('feedback-area');
+            const btns = document.getElementById('options-grid').children;
+
+            if (idx === correct) {
+                btn.classList.add('correct-answer');
+                score += 10;
+                document.getElementById('score').innerText = `النقاط: ${score}`;
+                feedback.innerText = "أحسنت! إجابة صحيحة ✨";
+                feedback.className = "mt-8 p-4 rounded-xl text-center font-bold bg-green-900/30 text-green-400 block";
+            } else {
+                btn.classList.add('wrong-answer');
+                btns[correct].classList.add('correct-answer');
+                feedback.innerText = "إجابة خاطئة 🌙";
+                feedback.className = "mt-8 p-4 rounded-xl text-center font-bold bg-red-900/30 text-red-400 block";
+            }
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < quizData.length) loadQuestion();
+            else showFinalResult();
+        }
+
+        function showFinalResult() {
+            document.getElementById('quiz-box').innerHTML = `
+                <div class="text-center py-12">
+                    <span class="text-7xl mb-6 block">🏆</span>
+                    <h3 class="text-3xl font-bold text-white mb-4">أنهيت المسابقة بنجاح!</h3>
+                    <p class="text-xl text-gray-400 mb-8">لقد جمعت <span class="text-red-500 font-bold">${score} نقطة</span> من أصل ${quizData.length * 10}</p>
+                    <button onclick="location.reload()" class="bg-emerald-700 text-white px-12 py-3 rounded-xl font-bold shadow-xl">إعادة المحاولة</button>
+                </div>
+            `;
+        }
+
+        let tCount = 0;
+        const dhikrs = ["سبحان الله", "الحمد لله", "الله أكبر", "أستغفر الله"];
+        let dIdx = 0;
+
+        function handleTasbih() {
+            tCount++;
+            document.getElementById('tasbih-count').innerText = tCount;
+        }
+
+        function changeDhikr() {
+            dIdx = (dIdx + 1) % dhikrs.length;
+            document.getElementById('dhikr-text').innerText = dhikrs[dIdx];
+            tCount = 0;
+            document.getElementById('tasbih-count').innerText = 0;
+        }
+
+        window.onload = loadQuestion;
+    </script>
+</body>
+</html>
+
